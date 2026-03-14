@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ESTELUX - Próximamente</title>
+  <meta name="description" content="Sé de los primeros en ver la luz de Estelux. Regístrate para acceso anticipado y beneficios exclusivos de prelanzamiento.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #120a02;
+      color: #ffffff;
+      min-height: 100vh;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    /* ===================== BACKGROUND LAYERS ===================== */
+
+    .bg-base {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(
+        ellipse 110% 100% at 50% 45%,
+        #6b4a0e 0%,
+        #4a3008 25%,
+        #2e1c05 50%,
+        #1a1003 78%,
+        #120a02 100%
+      );
+    }
+
+    .bg-glow-center {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(
+          ellipse 70% 70% at 50% 42%,
+          rgba(220, 175, 50, 0.85) 0%,
+          rgba(195, 150, 35, 0.65) 18%,
+          rgba(165, 125, 25, 0.42) 35%,
+          rgba(120, 85, 15, 0.2) 55%,
+          transparent 82%
+        ),
+        radial-gradient(
+          ellipse 95% 85% at 50% 50%,
+          rgba(170, 130, 28, 0.3) 0%,
+          rgba(130, 95, 18, 0.15) 40%,
+          transparent 75%
+        );
+    }
+
+    .bg-haze {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(
+          ellipse 85% 55% at 50% 18%,
+          rgba(190, 150, 38, 0.28) 0%,
+          rgba(155, 115, 25, 0.14) 40%,
+          transparent 72%
+        ),
+        radial-gradient(
+          ellipse 40% 35% at 50% 42%,
+          rgba(235, 190, 55, 0.15) 0%,
+          transparent 60%
+        );
+    }
+
+    .bg-spotlight {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      height: 60vh;
+      transform: translateX(-50%);
+      z-index: 0;
+      background:
+        radial-gradient(
+          ellipse 35% 70% at 50% 100%,
+          rgba(245, 200, 60, 0.85) 0%,
+          rgba(220, 175, 50, 0.6) 18%,
+          rgba(180, 140, 30, 0.35) 40%,
+          transparent 72%
+        ),
+        radial-gradient(
+          ellipse 75% 60% at 50% 100%,
+          rgba(200, 160, 40, 0.4) 0%,
+          rgba(150, 110, 22, 0.18) 45%,
+          transparent 82%
+        );
+    }
+
+    /* ===================== CANVAS ===================== */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ===================== MAIN CONTENT ===================== */
+    .main-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      /* Padding bottom pushes content up — 20vh keeps it centred
+         on a 1440×900 MacBook Air without top clipping */
+      padding: 0 24px 20vh;
+      min-height: 100vh;
+      min-height: 100svh;
+      text-align: center;
+    }
+
+    /* ===================== LOGO IMAGE ===================== */
+    .logo-wrap {
+      margin-bottom: 14px;
+    }
+
+    .logo-img {
+      /* Height scales with viewport but stays reasonable on small screens */
+      height: clamp(90px, 16vh, 140px);
+      width: auto;
+      max-width: 80vw;
+      filter:
+        drop-shadow(0 0 16px rgba(255, 235, 150, 0.80))
+        drop-shadow(0 0 40px rgba(220, 180, 60, 0.45))
+        drop-shadow(0 0 80px rgba(200, 160, 40, 0.20));
+      animation: logoGlow 4s ease-in-out infinite;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    @keyframes logoGlow {
+      0%, 100% { filter: drop-shadow(0 0 16px rgba(255,235,150,0.80)) drop-shadow(0 0 40px rgba(220,180,60,0.45)); }
+      50%       { filter: drop-shadow(0 0 24px rgba(255,240,160,1))    drop-shadow(0 0 60px rgba(220,180,60,0.60)); }
+    }
+
+    /* ===================== HEADLINE ===================== */
+    .headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(16px, 2.4vw, 28px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: #fff;
+      margin-bottom: 12px;
+      max-width: 640px;
+      letter-spacing: 0.04em;
+    }
+
+    .headline em {
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* ===================== SUBTEXT ===================== */
+    .subtext {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(12px, 1.1vw, 14px);
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 440px;
+      margin-bottom: 22px;
+    }
+
+    /* ===================== EMAIL FORM ===================== */
+    .form-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .email-form {
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: rgba(12, 8, 2, 0.55);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 4px 30px rgba(0, 0, 0, 0.3);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .email-form:focus-within {
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+        0 4px 36px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(200, 165, 60, 0.08);
+    }
+
+    .email-input {
+      flex: 1;
+      padding: 15px 150px 15px 18px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: #fff;
+      min-width: 0;
+    }
+
+    .email-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 400;
+    }
+
+    .submit-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      bottom: 5px;
+      flex-shrink: 0;
+      padding: 0 20px;
+      border: none;
+      border-radius: 4px;
+      background: rgba(240, 240, 240, 0.95);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #0a0a0a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .submit-btn:hover { background: #fff; }
+    .submit-btn:focus-visible { outline: 2px solid #d4b050; outline-offset: 2px; }
+    .submit-btn:active { transform: scale(0.97); }
+
+    /* Success */
+    .form-success {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      background: rgba(12, 8, 2, 0.55);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #fff;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-success svg {
+      width: 18px;
+      height: 18px;
+      color: #7dcc5a;
+      flex-shrink: 0;
+    }
+
+    .form-wrapper.submitted .email-form  { display: none; }
+    .form-wrapper.submitted .form-success { display: flex; }
+
+    /* ===================== SCATTERED 4-POINT STARS ===================== */
+    .deco-star {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .deco-star::before,
+    .deco-star::after {
+      content: '';
+      position: absolute;
+      background: radial-gradient(circle, #fff8dc, #d4a830 50%, transparent);
+    }
+
+    .deco-star::before {
+      top: 50%; left: 0;
+      width: 100%; height: 2px;
+      transform: translateY(-50%);
+    }
+
+    .deco-star::after {
+      left: 50%; top: 0;
+      width: 2px; height: 100%;
+      transform: translateX(-50%);
+    }
+
+    .deco-star--1 { width:12px;height:12px;top:28%;left:8%;    opacity:.6; animation:decoTwinkle 5s ease-in-out 0s    infinite; }
+    .deco-star--2 { width: 8px;height: 8px;top:18%;left:14%;   opacity:.35;animation:decoTwinkle 4s ease-in-out 1.5s  infinite; }
+    .deco-star--3 { width:14px;height:14px;top:22%;right:10%;  opacity:.5; animation:decoTwinkle 6s ease-in-out 0.8s  infinite; }
+    .deco-star--4 { width:10px;height:10px;bottom:18%;right:7%;opacity:.55;animation:decoTwinkle 5s ease-in-out 2s    infinite; }
+    .deco-star--5 { width: 6px;height: 6px;top:42%;left:5%;    opacity:.3; animation:decoTwinkle 4.5s ease-in-out 3s  infinite; }
+    .deco-star--6 { width: 8px;height: 8px;bottom:32%;left:12%;opacity:.4; animation:decoTwinkle 5.5s ease-in-out 1s  infinite; }
+
+    @keyframes decoTwinkle {
+      0%, 100% { opacity:.2; transform:scale(.7); }
+      50%       { opacity:.8; transform:scale(1.1); }
+    }
+
+    /* ===================== REDUCED MOTION ===================== */
+    @media (prefers-reduced-motion: reduce) {
+      .logo-img        { animation: none; }
+      .deco-star       { animation: none; }
+      #particles-canvas{ display: none; }
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 640px) {
+      .main-content {
+        padding: 32px 20px 100px;
+        min-height: 100vh;
+        min-height: 100svh;
+        justify-content: flex-start;
+        padding-top: max(32px, 8vh);
+      }
+
+      .logo-img { height: clamp(80px, 22vw, 110px); }
+
+      .headline { font-size: clamp(16px, 5vw, 22px); margin-bottom: 10px; }
+      .subtext  { margin-bottom: 20px; font-size: 12px; }
+
+      .email-form {
+        flex-direction: column;
+        background: transparent;
+        box-shadow: none;
+        gap: 10px;
+      }
+
+      .email-form:focus-within { box-shadow: none; }
+
+      .email-input {
+        width: 100%;
+        background: rgba(12, 8, 2, 0.55);
+        border-radius: 8px;
+        padding: 14px 18px;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 4px 24px rgba(0,0,0,.3);
+      }
+
+      .submit-btn {
+        position: static;
+        width: 100%;
+        padding: 14px 24px;
+        background: rgba(240,240,240,.95);
+        color: #0a0a0a;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+
+      .form-success { font-size: 13px; }
+      .deco-star--3, .deco-star--5, .deco-star--6 { display: none; }
+    }
+
+    @media (max-width: 380px) {
+      .headline { font-size: 15px; }
+    }
+
+    /* ===================== SKIP LINK ===================== */
+    .skip-link {
+      position: absolute;
+      top: -100px; left: 16px;
+      background: #c0993e;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      z-index: 100;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 16px; }
+  </style>
+</head>
+<body>
+  <a href="#email-input" class="skip-link">Ir al formulario de registro</a>
+
+  <!-- Background layers -->
+  <div class="bg-base" aria-hidden="true"></div>
+  <div class="bg-glow-center" aria-hidden="true"></div>
+  <div class="bg-haze" aria-hidden="true"></div>
+  <div class="bg-spotlight" aria-hidden="true"></div>
+
+  <!-- Canvas for particles + glitter floor -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Decorative 4-point stars -->
+  <div class="deco-star deco-star--1" aria-hidden="true"></div>
+  <div class="deco-star deco-star--2" aria-hidden="true"></div>
+  <div class="deco-star deco-star--3" aria-hidden="true"></div>
+  <div class="deco-star deco-star--4" aria-hidden="true"></div>
+  <div class="deco-star deco-star--5" aria-hidden="true"></div>
+  <div class="deco-star deco-star--6" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main">
+
+    <!-- Logo: place your logo.png in the /estelux/ folder -->
+    <div class="logo-wrap" aria-label="ESTELUX">
+      <img
+        src="logo.png"
+        class="logo-img"
+        alt="ESTELUX"
+        onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block';"
+      >
+      <!-- Fallback SVG shown only if logo.png is missing -->
+      <svg id="logo-fallback" style="display:none;height:clamp(90px,16vh,140px);width:auto;" viewBox="0 0 420 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Sparkle trail -->
+        <circle cx="78"  cy="48" r="3.5" fill="#f5d57a" opacity=".8"/>
+        <circle cx="95"  cy="36" r="2.5" fill="#ffe89a" opacity=".65"/>
+        <circle cx="112" cy="28" r="2"   fill="#f5d57a" opacity=".5"/>
+        <circle cx="130" cy="22" r="3"   fill="#ffd060" opacity=".7"/>
+        <circle cx="148" cy="18" r="1.5" fill="#fffef5" opacity=".6"/>
+        <circle cx="162" cy="25" r="2"   fill="#f5d57a" opacity=".45"/>
+        <circle cx="175" cy="15" r="2.5" fill="#ffe89a" opacity=".55"/>
+        <circle cx="190" cy="22" r="1.5" fill="#f5d57a" opacity=".4"/>
+        <!-- 8-point starburst at center -->
+        <path d="M210 0 L214 30 L240 10 L222 34 L252 38 L222 42 L240 66 L214 46 L210 76 L206 46 L180 66 L198 42 L168 38 L198 34 L180 10 L206 30 Z"
+              fill="url(#starGrad)" opacity=".95"/>
+        <!-- Diagonal secondary rays -->
+        <path d="M210 8 L213 32 L236 16 L220 36 L244 40 L220 44 L236 60 L213 44 L210 68 L207 44 L184 60 L200 44 L176 40 L200 36 L184 16 L207 32 Z"
+              fill="url(#starGrad)" opacity=".3" transform="rotate(22.5 210 38)"/>
+        <!-- Bright centre -->
+        <circle cx="210" cy="38" r="7" fill="url(#cGlow)"/>
+        <circle cx="210" cy="38" r="3.5" fill="#fffef5"/>
+        <!-- ESTELUX text -->
+        <text x="210" y="130" font-family="'Playfair Display', Georgia, serif"
+              font-size="72" font-weight="400" letter-spacing="14"
+              text-anchor="middle" fill="#ffffff">ESTELUX</text>
+        <defs>
+          <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#fffef5"/>
+            <stop offset="30%"  stop-color="#f5d57a"/>
+            <stop offset="100%" stop-color="#b8860b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="cGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#ffffff"/>
+            <stop offset="60%"  stop-color="#ffe68a"/>
+            <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <h2 class="headline">
+      SÉ DE LOS PRIMEROS EN VER<br>
+      LA LUZ DE <em>ESTELUX.</em>
+    </h2>
+
+    <p class="subtext">
+      Regístrate para acceso anticipado, beneficios exclusivos<br>
+      de prelanzamiento y sigue nuestro camino hacia la iluminación.
+    </p>
+
+    <div class="form-wrapper" role="form" aria-label="Registro de correo">
+      <form class="email-form" id="signup-form" novalidate>
+        <label for="email-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          Tu dirección de correo electrónico
+        </label>
+        <input
+          type="email"
+          id="email-input"
+          class="email-input"
+          placeholder="Tu correo electrónico"
+          required
+          autocomplete="email"
+          aria-required="true"
+        >
+        <button type="submit" class="submit-btn">Notifícame</button>
+      </form>
+      <div class="form-success" role="status">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+        </svg>
+        <span>Ya estás en la lista. Pronto tendrás noticias.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ==================== ESTELUX GOLDEN GLITTER SYSTEM ==================== */
+    (function() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        buildFloor();
+      }
+
+      /* ---- GLITTER FLOOR ---- */
+      let floorDots = [];
+
+      function buildFloor() {
+        floorDots = [];
+        const cx = W / 2;
+        const count = Math.min(4500, Math.round(W * 3.2));
+        for (let i = 0; i < count; i++) {
+          const u1 = Math.random(), u2 = Math.random(), u3 = Math.random();
+          const gx = (u1 + u2 + u3) / 3;
+          const x  = cx + (gx - 0.5) * W * 1.1;
+
+          const yPow = Math.pow(Math.random(), 0.42);
+          const y    = H * 0.60 + yPow * H * 0.40;
+
+          const depthRatio = (y - H * 0.60) / (H * 0.40);
+          const size = (0.3 + depthRatio * 1.2) * (0.5 + Math.random() * 0.8);
+
+          const dCenter    = Math.abs(x - cx) / (W * 0.5);
+          const brightness = (1 - dCenter * 0.4) * (0.4 + depthRatio * 0.6);
+
+          const v = Math.random();
+          let r, g, b;
+          if      (v < 0.40) { r=255; g=220; b=100; }
+          else if (v < 0.65) { r=240; g=195; b= 70; }
+          else if (v < 0.82) { r=210; g=170; b= 50; }
+          else               { r=255; g=252; b=220; }
+
+          floorDots.push({
+            x, y, size, r, g, b,
+            base:  brightness * (0.7 + Math.random() * 0.3),
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.02 + 0.004
+          });
+        }
+      }
+
+      /* ---- RISING AMBIENT PARTICLES ---- */
+      const ambient = [];
+      function initAmbient() {
+        ambient.length = 0;
+        const count = Math.min(60, Math.floor(W * H / 22000));
+        for (let i = 0; i < count; i++) ambient.push(makeAmbient(true));
+      }
+
+      function makeAmbient(stagger) {
+        const v = Math.random();
+        return {
+          x: Math.random() * W,
+          y: H * 0.45 + Math.random() * H * 0.58,
+          size: Math.random() * 2 + 0.5,
+          vy: -(Math.random() * 0.18 + 0.03),
+          vx: (Math.random() - 0.5) * 0.08,
+          opacity: 0,
+          maxOp: Math.random() * 0.55 + 0.12,
+          fadeIn: true,
+          life:    stagger ? Math.random() * 400 : 0,
+          maxLife: Math.random() * 450 + 200,
+          r: v < 0.5 ? 255 : v < 0.8 ? 240 : 255,
+          g: v < 0.5 ? 220 : v < 0.8 ? 190 : 250,
+          b: v < 0.5 ? 100 : v < 0.8 ?  65 : 210
+        };
+      }
+
+      /* ---- 4-POINT TWINKLE STARS ---- */
+      const stars = [];
+      function initStars() {
+        stars.length = 0;
+        for (let i = 0; i < 8; i++) {
+          stars.push({
+            x: W * 0.05 + Math.random() * W * 0.9,
+            y: Math.random() * H * 0.6,
+            size:  Math.random() * 5 + 2,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.008 + 0.004
+          });
+        }
+      }
+
+      function drawStar4(x, y, size, op) {
+        if (op < 0.05) return;
+        ctx.save();
+        ctx.globalAlpha  = op;
+        ctx.strokeStyle  = '#fff8dc';
+        ctx.lineWidth    = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(x - size, y); ctx.lineTo(x + size, y);
+        ctx.moveTo(x, y - size); ctx.lineTo(x, y + size);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(0.5, size * 0.25), 0, Math.PI * 2);
+        ctx.fillStyle = '#fffef0';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* ---- INIT ---- */
+      resize();
+      initAmbient();
+      initStars();
+      window.addEventListener('resize', () => { resize(); initAmbient(); initStars(); });
+
+      /* ---- RENDER LOOP ---- */
+      let t = 0;
+      function frame() {
+        ctx.clearRect(0, 0, W, H);
+        t++;
+
+        // 1. Glitter floor
+        for (let i = 0, len = floorDots.length; i < len; i++) {
+          const d = floorDots[i];
+          const shimmer = 0.45 + 0.55 * Math.sin(t * d.speed + d.phase);
+          const op = d.base * shimmer;
+          if (op < 0.015) continue;
+          ctx.fillStyle = `rgba(${d.r},${d.g},${d.b},${op})`;
+          if (d.size < 1) {
+            ctx.fillRect(d.x, d.y, d.size, d.size);
+          } else {
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (op > 0.35 && d.size > 0.9) {
+            ctx.fillStyle = `rgba(${d.r},${d.g},${d.b},${op * 0.08})`;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.size * 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 2. Ambient rising particles
+        for (let i = 0; i < ambient.length; i++) {
+          const p = ambient[i];
+          p.x += p.vx; p.y += p.vy; p.life++;
+          if (p.fadeIn && p.opacity < p.maxOp) {
+            p.opacity += 0.005;
+            if (p.opacity >= p.maxOp) p.fadeIn = false;
+          }
+          if (p.life > p.maxLife * 0.7) p.opacity -= 0.003;
+          if (p.opacity <= 0 || p.y < -10 || p.life > p.maxLife) {
+            ambient[i] = makeAmbient(false);
+            continue;
+          }
+          ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${p.opacity})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.size > 1.2 && p.opacity > 0.2) {
+            ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${p.opacity * 0.08})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 3. Twinkle stars
+        for (const s of stars) {
+          const op = 0.1 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+          drawStar4(s.x, s.y, s.size, op);
+        }
+
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+
+    /* ==================== FORM HANDLER ==================== */
+    (function() {
+      const form       = document.getElementById('signup-form');
+      const wrapper    = form.closest('.form-wrapper');
+      const emailInput = document.getElementById('email-input');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email || !email.includes('@') || !email.includes('.')) {
+          emailInput.setCustomValidity('Por favor, introduce un correo electrónico válido.');
+          emailInput.reportValidity();
+          return;
+        }
+        emailInput.setCustomValidity('');
+        wrapper.classList.add('submitted');
+      });
+
+      emailInput.addEventListener('input', function() {
+        emailInput.setCustomValidity('');
+      });
+    })();
+  </script>
+</body>
+</html>
